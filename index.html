@@ -1,494 +1,2050 @@
+```html
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Алина Смирнова — Премиум Маникюр, Педикюр & Макияж</title>
-    <style>
-        :root {
-            --bg: #070709;
-            --card: #111116;
-            --border: rgba(255, 255, 255, 0.08);
-            --text: #f4f4f6;
-            --muted: #9494a0;
-            --accent-gold: #f3ba7b;
-            --accent-mint: #00e5bc;
-            --glow-gold: rgba(243, 186, 123, 0.15);
-            --glow-mint: rgba(0, 229, 188, 0.12);
-            --transition: cubic-bezier(0.19, 1, 0.22, 1);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMI CLINIC — Эстетическая медицина &amp; Лазерная эпиляция | AI-запись 24/7</title>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <!-- Подключение премиальной типографики: Cormorant Garamond (люкс-антиква) + Manrope (ультрачистый гротеск) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        /* Плавающий хедер */
-        header {
-            position: fixed;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 92%;
-            max-width: 1300px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 28px;
-            background: rgba(17, 17, 22, 0.85);
-            backdrop-filter: blur(20px);
-            z-index: 100;
-            border: 1px solid var(--border);
-            border-radius: 20px;
-        }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            obsidian: '#060609',
+            velvet: '#0d0c14',
+            amethyst: '#a855f7',
+            pearlPink: '#f472b6',
+            champagne: '#e2c08d',
+          },
+          animation: {
+            'aurora-float': 'auroraFloat 12s ease-in-out infinite',
+            'aurora-reverse': 'auroraReverse 15s ease-in-out infinite',
+            'pulse-soft': 'pulseSoft 3.5s ease-in-out infinite',
+            'spin-slow': 'spin 18s linear infinite',
+          },
+          keyframes: {
+            auroraFloat: {
+              '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+              '50%': { transform: 'translate3d(35px, -25px, 0) scale(1.08)' },
+            },
+            auroraReverse: {
+              '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+              '50%': { transform: 'translate3d(-30px, 30px, 0) scale(0.94)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.04)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
 
-        .logo {
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-decoration: none;
-            color: var(--accent-mint);
-            text-transform: uppercase;
-        }
+  <style>
+    :root {
+      --bg-obsidian: #060609;
+      --accent-amethyst: #a855f7;
+      --accent-pink: #f472b6;
+      --accent-champagne: #e2c08d;
+    }
 
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        .header-phone {
-            font-size: 13px;
-            color: var(--muted);
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f8f7fc;
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        .btn-call-sm {
-            background: var(--accent-mint);
-            color: #070709;
-            text-decoration: none;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            padding: 10px 20px;
-            border-radius: 12px;
-            text-transform: uppercase;
-            box-shadow: 0 0 20px var(--glow-mint);
-            transition: transform 0.3s;
-        }
+    /* Кастомный люксовый скроллбар */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060609;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #a855f7, #f472b6, #e2c08d);
+      border-radius: 9999px;
+    }
 
-        .btn-call-sm:hover {
-            transform: scale(1.05);
-        }
+    /* Верхний индикатор прогресса скролла */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #a855f7 0%, #f472b6 50%, #e2c08d 100%);
+      box-shadow: 0 0 14px rgba(244, 114, 182, 0.8);
+      transition: width 0.08s linear;
+    }
 
-        /* Герой */
-        .hero {
-            padding: 160px 20px 80px 20px;
-            max-width: 1300px;
-            margin: 0 auto;
-            text-align: center;
-        }
+    /* Мягкое световое пятно, плавно следующее за курсором (только на десктопе) */
+    #cursor-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        circle,
+        rgba(168, 85, 247, 0.13) 0%,
+        rgba(244, 114, 182, 0.07) 40%,
+        transparent 72%
+      );
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform;
+      transition: opacity 0.4s ease;
+    }
 
-        .hero h1 {
-            font-size: clamp(38px, 5vw, 64px);
-            font-weight: 300;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            font-family: serif;
-        }
+    /* Кинематографичный прелоадер */
+    #lumi-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #060609;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+    #lumi-preloader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-line {
+      width: 180px;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      border-radius: 9999px;
+      margin-top: 20px;
+    }
+    .preloader-line-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #a855f7, #f472b6, #e2c08d);
+      transform-origin: left;
+      animation: preloaderFill 1.15s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    @keyframes preloaderFill {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
 
-        .hero h1 span {
-            color: var(--accent-gold);
-            font-style: italic;
-        }
+    /* Стеклянный морфизм */
+    .glass-surface {
+      background: rgba(16, 14, 26, 0.58);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
 
-        .hero p {
-            color: var(--muted);
-            font-size: 16px;
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
+    /* Bento-карточки с интерактивным прожектором под курсором */
+    .bento-spotlight {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(22, 19, 36, 0.72) 0%, rgba(10, 9, 16, 0.88) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .bento-spotlight::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(244, 114, 182, 0.14),
+        rgba(168, 85, 247, 0.08) 40%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .bento-spotlight:hover::before {
+      opacity: 1;
+    }
+    .bento-spotlight:hover {
+      transform: translateY(-5px);
+      border-color: rgba(226, 192, 141, 0.32);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75), 0 0 35px rgba(168, 85, 247, 0.14);
+    }
 
-        /* Основной контейнер разделов */
-        .sections-container {
-            max-width: 1300px;
-            margin: 0 auto 100px auto;
-            padding: 0 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 100px;
-        }
+    /* Люксовый градиент для заголовков */
+    .text-lumi-gradient {
+      background: linear-gradient(120deg, #ffffff 12%, #f472b6 48%, #e2c08d 82%, #c084fc 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 8s ease infinite;
+    }
+    @keyframes textShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
 
-        .service-section {
-            background: rgba(17, 17, 22, 0.4);
-            border: 1px solid var(--border);
-            border-radius: 32px;
-            padding: 45px 35px;
-        }
+    /* Главная кнопка с шёлковым бликом и магнитным откликом */
+    .btn-lumi-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #9333ea 0%, #db2777 55%, #d4a359 100%);
+      box-shadow: 0 10px 30px rgba(219, 39, 119, 0.28), 0 0 25px rgba(168, 85, 247, 0.25);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .btn-lumi-primary:hover {
+      box-shadow: 0 14px 40px rgba(244, 114, 182, 0.45), 0 0 35px rgba(168, 85, 247, 0.4);
+    }
+    .btn-lumi-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.75s ease;
+    }
+    .btn-lumi-primary:hover::after {
+      left: 160%;
+    }
 
-        .section-header-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 35px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 20px;
-        }
+    /* Staggered Hero Reveal */
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.is-loaded .hero-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    body.is-loaded .hero-delay-1 { transition-delay: 0.15s; }
+    body.is-loaded .hero-delay-2 { transition-delay: 0.3s; }
+    body.is-loaded .hero-delay-3 { transition-delay: 0.45s; }
+    body.is-loaded .hero-delay-4 { transition-delay: 0.6s; }
 
-        .section-title {
-            font-size: 32px;
-            font-weight: 300;
-            font-family: serif;
-            color: var(--text);
-        }
+    /* Scroll Reveal с задержками */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        .section-subtitle {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent-mint);
-        }
-
-        .photos-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 45px;
-        }
-
-        .photo-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            overflow: hidden;
-            height: 320px;
-            cursor: pointer;
-            transition: transform 0.4s var(--transition), border-color 0.3s;
-        }
-
-        .photo-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent-gold);
-        }
-
-        .photo-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s var(--transition);
-        }
-
-        .photo-card:hover img {
-            transform: scale(1.05);
-        }
-
-        .prices-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .price-item {
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: 24px 28px;
-            border-radius: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: border-color 0.3s;
-        }
-
-        .price-item:hover {
-            border-color: var(--accent-mint);
-        }
-
-        .price-info h4 {
-            font-size: 16px;
-            font-weight: 400;
-            font-family: serif;
-            margin-bottom: 4px;
-        }
-
-        .price-info p {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .price-tag {
-            font-size: 20px;
-            font-weight: 300;
-            color: var(--accent-gold);
-            font-family: serif;
-        }
-
-        footer {
-            background: #040405;
-            border-top: 1px solid var(--border);
-            padding: 100px 20px;
-            text-align: center;
-        }
-
-        .footer-inner {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .footer-inner h2 {
-            font-size: 36px;
-            font-weight: 300;
-            margin-bottom: 12px;
-            font-family: serif;
-        }
-
-        .footer-inner p {
-            color: var(--muted);
-            font-size: 15px;
-            margin-bottom: 35px;
-        }
-
-        .footer-phone-huge {
-            display: block;
-            font-size: clamp(28px, 4vw, 42px);
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 300;
-            letter-spacing: 2px;
-            margin-bottom: 40px;
-            font-family: serif;
-            transition: color 0.3s;
-        }
-
-        .footer-phone-huge:hover {
-            color: var(--accent-mint);
-        }
-
-        .btn-huge {
-            background: var(--accent-gold);
-            color: #070709;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            padding: 18px 44px;
-            border-radius: 16px;
-            text-transform: uppercase;
-            display: inline-block;
-            box-shadow: 0 0 35px var(--glow-gold);
-            transition: transform 0.3s;
-        }
-
-        .btn-huge:hover {
-            transform: scale(1.05);
-        }
-
-        .lightbox {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(4, 4, 5, 0.96);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s;
-            backdrop-filter: blur(12px);
-        }
-
-        .lightbox.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .lightbox img {
-            max-width: 90%;
-            max-height: 90vh;
-            object-fit: contain;
-            border-radius: 16px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 35px;
-            right: 35px;
-            color: #fff;
-            font-size: 40px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            opacity: 0.7;
-        }
-
-        @media (max-width: 900px) {
-            .section-header-box { flex-direction: column; align-items: flex-start; gap: 8px; }
-            .photos-row { grid-template-columns: 1fr 1fr; }
-        }
-    </style>
+    /* Точки печатания AI */
+    .ai-dot {
+      animation: aiPulse 1.3s infinite ease-in-out;
+    }
+    .ai-dot:nth-child(2) { animation-delay: 0.18s; }
+    .ai-dot:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes aiPulse {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+  </style>
 </head>
-<body>
+<body class="selection:bg-pearlPink/30 selection:text-white">
 
-    <header>
-        <a href="#" class="logo">Алина Смирнова</a>
-        <div class="header-right">
-            <a href="tel:+79991234567" class="header-phone">+7 (999) 123-45-67</a>
-            <a href="tel:+79991234567" class="btn-call-sm">Позвонить</a>
+  <!-- ===================================================================== -->
+  <!-- КИНЕМАТОГРАФИЧНЫЙ ПРЕЛОАДЕР                                           -->
+  <!-- ===================================================================== -->
+  <div id="lumi-preloader" aria-hidden="true">
+    <div class="flex items-center gap-3">
+      <svg class="w-8 h-8 text-champagne animate-spin-slow" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="url(#preGrad)" stroke-width="1.2" stroke-dasharray="4 3" />
+        <path d="M16 4L18.5 13.5L28 16L18.5 18.5L16 28L13.5 18.5L4 16L13.5 13.5L16 4Z" fill="url(#preGrad)" />
+        <defs>
+          <linearGradient id="preGrad" x1="0" y1="0" x2="32" y2="32">
+            <stop stop-color="#a855f7" />
+            <stop offset="0.5" stop-color="#f472b6" />
+            <stop offset="1" stop-color="#e2c08d" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="font-serif text-2xl sm:text-3xl tracking-[0.28em] text-white uppercase">LUMI CLINIC</span>
+    </div>
+    <div class="preloader-line">
+      <div class="preloader-line-fill"></div>
+    </div>
+    <span class="text-[11px] uppercase tracking-[0.3em] text-slate-400 mt-3">Aesthetic Medicine &amp; Laser</span>
+  </div>
+
+  <!-- Прогресс-бар скролла сверху -->
+  <div id="scroll-progress"></div>
+
+  <!-- Плавный световой follower за курсором -->
+  <div id="cursor-follower" class="hidden lg:block"></div>
+
+  <!-- ===================================================================== -->
+  <!-- ФОНОВЫЙ СЛОЙ: ПАРАЛЛАКС АУРЫ + ШЁЛКОВЫЕ СВЕТОВЫЕ ВОЛНЫ CANVAS        -->
+  <!-- ===================================================================== -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Параллакс световые сферы -->
+    <div id="parallax-orb-1" class="absolute -top-40 -left-32 w-[540px] h-[540px] rounded-full bg-amethyst/15 blur-[150px] animate-aurora-float"></div>
+    <div id="parallax-orb-2" class="absolute top-1/3 -right-36 w-[560px] h-[560px] rounded-full bg-pearlPink/12 blur-[160px] animate-aurora-reverse"></div>
+    <div id="parallax-orb-3" class="absolute -bottom-32 left-1/4 w-[480px] h-[480px] rounded-full bg-champagne/10 blur-[150px] animate-aurora-float"></div>
+
+    <!-- Интерактивный Canvas шёлковых световых волн и частиц -->
+    <canvas id="silk-aurora-canvas" class="w-full h-full opacity-80"></canvas>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY СТЕКЛЯННЫЙ ХЕДЕР                                            -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 border-b border-white/[0.07] bg-obsidian/70 backdrop-blur-2xl transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Логотип LUMI CLINIC -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full glass-surface border-champagne/30 flex items-center justify-center group-hover:border-pearlPink/60 transition-colors">
+          <svg class="w-5 h-5 text-champagne group-hover:rotate-45 transition-transform duration-500" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="2" fill="#f472b6" />
+          </svg>
         </div>
-    </header>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-[0.18em] text-white block leading-none">
+            LUMI <span class="text-champagne">CLINIC</span>
+          </span>
+          <span class="text-[9px] uppercase tracking-[0.28em] text-slate-400 block mt-1">
+            Aesthetic &amp; Laser Lab
+          </span>
+        </div>
+      </a>
 
-    <section class="hero">
-        <h1>Эстетика и стиль <span>вашего образа</span></h1>
-        <p>Авторский маникюр, аккуратный педикюр и профессиональный макияж с гарантией безупречного качества.</p>
+      <!-- Навигация -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.16em] font-medium text-slate-300">
+        <a href="#directions" class="hover:text-champagne transition-colors">Направления</a>
+        <a href="#calculator" class="hover:text-champagne transition-colors">Калькулятор курса</a>
+        <a href="#technologies" class="hover:text-champagne transition-colors">Технологии</a>
+        <a href="#ai-concierge-section" class="hover:text-champagne transition-colors">AI-Администратор</a>
+      </nav>
+
+      <!-- Правая часть: Кнопка Запись 24/7 + Бургер -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="openAiDrawer('header')"
+          class="magnetic-btn btn-lumi-primary px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold text-white flex items-center gap-2.5 cursor-pointer"
+        >
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span>Запись 24/7</span>
+        </button>
+
+        <button
+          id="mobile-nav-toggle"
+          aria-label="Открыть меню"
+          class="lg:hidden p-2.5 rounded-full glass-surface text-slate-200 hover:text-champagne transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-nav-panel" class="hidden lg:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-2xl px-4 py-4 space-y-2">
+      <a href="#directions" class="mobile-link block px-4 py-3 rounded-2xl text-sm text-slate-200 hover:bg-white/5">Направления клиники</a>
+      <a href="#calculator" class="mobile-link block px-4 py-3 rounded-2xl text-sm text-slate-200 hover:bg-white/5">Калькулятор курса и выгоды</a>
+      <a href="#technologies" class="mobile-link block px-4 py-3 rounded-2xl text-sm text-slate-200 hover:bg-white/5">Эффект и технологии</a>
+      <a href="#ai-concierge-section" class="mobile-link block px-4 py-3 rounded-2xl text-sm text-slate-200 hover:bg-white/5">AI-Администратор LUMI</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO-СЕКЦИЯ С КИНЕМАТОГРАФИЧНЫМ MOTION-ПОЯВЛЕНИЕМ                -->
+    <!-- =================================================================== -->
+    <section id="hero" class="min-h-screen pt-28 pb-16 flex items-center relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+          <!-- Левая часть (7 колонок): Люксовый оффер и CTA -->
+          <div class="lg:col-span-7 space-y-7">
+            <!-- Бейдж медицинской лицензии и AI-консьержа -->
+            <div class="hero-reveal hero-delay-1 inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-surface border-champagne/25 text-xs text-slate-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+              <span class="tracking-wide">Медицинская лицензия № Л041-01137 • Крио-лазер нового поколения</span>
+            </div>
+
+            <!-- Выразительный заголовок -->
+            <h1 class="hero-reveal hero-delay-2 font-serif text-4xl sm:text-6xl lg:text-[66px] font-semibold leading-[1.06] tracking-tight">
+              <span class="text-white block">Эстетика будущего.</span>
+              <span class="text-lumi-gradient italic font-normal block mt-1">Безупречная кожа</span>
+              <span class="text-white block">без компромиссов</span>
+            </h1>
+
+            <!-- Подзаголовок -->
+            <p class="hero-reveal hero-delay-3 text-sm sm:text-lg text-slate-300/90 max-w-2xl leading-relaxed font-light">
+              Клиника авторской косметологии и диодной лазерной эпиляции с интеллектуальным охлаждением <span class="text-champagne font-medium">-15°C</span>. Персональный <span class="text-pearlPink font-medium">AI-администратор LUMI</span> подберёт курс процедур, ответит на медицинские вопросы и забронирует визит за 30 секунд.
+            </p>
+
+            <!-- Главные кнопки -->
+            <div class="hero-reveal hero-delay-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <a
+                href="#calculator"
+                class="magnetic-btn btn-lumi-primary px-8 py-4 rounded-full font-semibold text-white text-sm flex items-center justify-center gap-2.5"
+              >
+                <span>Рассчитать курс</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+
+              <button
+                onclick="openAiDrawer('hero')"
+                class="magnetic-btn px-7 py-4 rounded-full glass-surface hover:bg-white/[0.08] border-white/15 text-white font-medium text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-pearlPink" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                </svg>
+                <span>Протестировать AI-администратора</span>
+              </button>
+            </div>
+
+            <!-- Счётчики доверия -->
+            <div class="hero-reveal hero-delay-4 grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-white/10">
+              <div>
+                <div class="font-serif text-2xl sm:text-4xl font-semibold text-white flex items-baseline">
+                  <span class="text-champagne mr-0.5">&gt;</span>
+                  <span class="stat-number" data-target="12400">0</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Проведённых процедур</p>
+              </div>
+              <div>
+                <div class="font-serif text-2xl sm:text-4xl font-semibold text-white flex items-baseline">
+                  <span class="stat-number" data-target="98.7" data-decimals="1">0</span>
+                  <span class="text-pearlPink ml-0.5">%</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Довольных гостей</p>
+              </div>
+              <div>
+                <div class="font-serif text-2xl sm:text-4xl font-semibold text-champagne">
+                  24/7
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Онлайн-запись через AI</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая часть (5 колонок): Абстрактная люкс-визуализация + плавающая карточка окон на сегодня -->
+          <div class="lg:col-span-5 hero-reveal hero-delay-3">
+            <div class="relative glass-surface rounded-[32px] p-6 sm:p-8 border-champagne/20 shadow-2xl overflow-hidden">
+              <!-- Мягкое внутреннее свечение -->
+              <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-pearlPink/20 blur-3xl pointer-events-none"></div>
+              <div class="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-amethyst/20 blur-3xl pointer-events-none"></div>
+
+              <!-- Декоративная абстрактная векторная композиция (Кристалл света и импульса) -->
+              <div class="relative flex items-center justify-center py-4">
+                <svg viewBox="0 0 360 280" class="w-full max-w-[330px] h-auto drop-shadow-[0_15px_35px_rgba(244,114,182,0.22)]">
+                  <defs>
+                    <linearGradient id="lumiOrbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.7" />
+                      <stop offset="50%" stop-color="#f472b6" stop-opacity="0.5" />
+                      <stop offset="100%" stop-color="#e2c08d" stop-opacity="0.7" />
+                    </linearGradient>
+                    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                      <stop offset="35%" stop-color="#f472b6" stop-opacity="0.45" />
+                      <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Орбиты эстетической точности -->
+                  <ellipse cx="180" cy="140" rx="145" ry="54" transform="rotate(-18 180 140)" fill="none" stroke="url(#lumiOrbGrad)" stroke-width="1" stroke-dasharray="5 5" />
+                  <ellipse cx="180" cy="140" rx="145" ry="54" transform="rotate(24 180 140)" fill="none" stroke="url(#lumiOrbGrad)" stroke-width="1" />
+                  <circle cx="180" cy="140" r="88" fill="none" stroke="rgba(226, 192, 141, 0.25)" stroke-width="1" />
+
+                  <!-- Световое ядро -->
+                  <circle cx="180" cy="140" r="68" fill="url(#coreGlow)" />
+
+                  <!-- Кристаллическая звезда LUMI -->
+                  <path d="M180 68 L194 126 L252 140 L194 154 L180 212 L166 154 L108 140 L166 126 Z" fill="none" stroke="#e2c08d" stroke-width="1.4" />
+                  <circle cx="180" cy="140" r="6" fill="#ffffff" />
+
+                  <!-- Маркеры параметров -->
+                  <g font-family="Manrope" font-size="10" fill="#e2e8f0">
+                    <rect x="18" y="34" width="122" height="26" rx="13" fill="rgba(13,12,20,0.85)" stroke="rgba(226,192,141,0.35)" />
+                    <text x="79" y="51" text-anchor="middle">Сапфир -15°C Cryo</text>
+
+                    <rect x="216" y="218" width="128" height="26" rx="13" fill="rgba(13,12,20,0.85)" stroke="rgba(244,114,182,0.35)" />
+                    <text x="280" y="235" text-anchor="middle">Длина волны 808 нм</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Плавающая стеклянная карточка: Живой статус свободных окон на сегодня -->
+              <div class="relative z-10 rounded-2xl bg-obsidian/85 border border-white/10 p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-white">Свободные окна на сегодня</span>
+                  </div>
+                  <span class="text-[11px] text-champagne font-medium">Обновлено онлайн</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                  <button
+                    onclick="bookSpecificSlot('Сегодня, 16:30')"
+                    class="py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-pearlPink/20 border border-white/10 hover:border-pearlPink/50 text-center transition-all cursor-pointer group"
+                  >
+                    <div class="text-xs font-semibold text-white group-hover:text-pearlPink">16:30</div>
+                    <div class="text-[10px] text-slate-400">Кабинет 1</div>
+                  </button>
+                  <button
+                    onclick="bookSpecificSlot('Сегодня, 18:15')"
+                    class="py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-pearlPink/20 border border-white/10 hover:border-pearlPink/50 text-center transition-all cursor-pointer group"
+                  >
+                    <div class="text-xs font-semibold text-white group-hover:text-pearlPink">18:15</div>
+                    <div class="text-[10px] text-slate-400">Кабинет 2</div>
+                  </button>
+                  <button
+                    onclick="bookSpecificSlot('Сегодня, 20:00')"
+                    class="py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-pearlPink/20 border border-white/10 hover:border-pearlPink/50 text-center transition-all cursor-pointer group"
+                  >
+                    <div class="text-xs font-semibold text-white group-hover:text-pearlPink">20:00</div>
+                    <div class="text-[10px] text-slate-400">VIP-люкс</div>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between pt-1 text-[11px] text-slate-400">
+                  <span>Нажмите на время для мгновенной брони</span>
+                  <span class="text-emerald-400 font-medium">Без ожидания ответа</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </section>
 
-    <div class="sections-container">
-
-        <!-- 1. МАНИКЮР -->
-        <div class="service-section">
-            <div class="section-header-box">
-                <h2 class="section-title">Маникюр</h2>
-                <span class="section-subtitle">Раздел 01</span>
-            </div>
-            <div class="photos-row">
-                <div class="photo-card"><img src="https://i.imgur.com/NuJYdZY.jpg" alt="Маникюр 1"></div>
-                <div class="photo-card"><img src="https://i.imgur.com/6XkUo0k.jpg" alt="Маникюр 2"></div>
-                <div class="photo-card"><img src="https://i.imgur.com/M8HMKmY.jpg" alt="Маникюр 3"></div>
-                <div class="photo-card"><img src="https://i.imgur.com/taajSIM.jpg" alt="Маникюр 4"></div>
-            </div>
-            <div class="prices-grid">
-                <div class="price-item">
-                    <div class="price-info">
-                        <h4>Маникюр без покрытия</h4>
-                        <p>Аппаратный / комбинированный</p>
-                    </div>
-                    <div class="price-tag">1 500 ₽</div>
-                </div>
-                <div class="price-item">
-                    <div class="price-info">
-                        <h4>Маникюр + гель-лак</h4>
-                        <p>Снятие, укрепление, покрытие</p>
-                    </div>
-                    <div class="price-tag">2 500 ₽</div>
-                </div>
-                <div class="price-item">
-                    <div class="price-info">
-                        <h4>Наращивание ногтей</h4>
-                        <p>Любая длина и форма</p>
-                    </div>
-                    <div class="price-tag">3 500 ₽</div>
-                </div>
-            </div>
+    <!-- =================================================================== -->
+    <!-- 3. НАПРАВЛЕНИЯ КЛИНИКИ (BENTO GRID С SPOTLIGHT-ПОДСВЕТКОЙ)          -->
+    <!-- =================================================================== -->
+    <section id="directions" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-item">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.26em] text-champagne">Экспертная медицина</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2">
+              Направления клиники
+            </h2>
+          </div>
+          <p class="text-slate-400 max-w-md text-sm leading-relaxed">
+            Сертифицированные аппараты экспертного уровня и препараты с регистрационным удостоверением. Выберите направление для мгновенной консультации с AI-администратором.
+          </p>
         </div>
 
-        <!-- 2. ПЕДИКЮР -->
-        <div class="service-section">
-            <div class="section-header-box">
-                <h2 class="section-title">Педикюр</h2>
-                <span class="section-subtitle">Раздел 02</span>
-            </div>
-            <div class="photos-row">
-                <div class="photo-card"><img src="https://i.imgur.com/Qy6CBqs.jpg" alt="Педикюр 1"></div>
-                <div class="photo-card"><img src="https://i.imgur.com/Tc1HM1j.jpg" alt="Педикюр 2"></div>
-                <div class="photo-card"><img src="https://i.imgur.com/BstXyZ0.jpg" alt="Педикюр 3"></div>
-            </div>
-            <div class="prices-grid">
-                <div class="price-item">
-                    <div class="price-info">
-                        <h4>Педикюр экспресс</h4>
-                        <p>Обработка пальчиков + покрытие</p>
-                    </div>
-                    <div class="price-tag">2 000 ₽</div>
+        <!-- Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Карточка 1 (7 колонок): Лазерная эпиляция -->
+          <div class="md:col-span-7 bento-spotlight rounded-[28px] p-7 sm:p-9 flex flex-col justify-between reveal-item">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-pearlPink/15 border border-pearlPink/30 flex items-center justify-center text-pearlPink">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
                 </div>
-                <div class="price-item">
-                    <div class="price-info">
-                        <h4>Педикюр полный</h4>
-                        <p>Обработка стоп + покрытие гель-лак</p>
-                    </div>
-                    <div class="price-tag">2 800 ₽</div>
-                </div>
+                <span class="px-3.5 py-1 rounded-full bg-champagne/15 border border-champagne/30 text-champagne text-xs font-medium">
+                  Крио-охлаждение -15°C
+                </span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                Диодная лазерная эпиляция нового поколения
+              </h3>
+              <p class="text-slate-300/90 mt-3 text-sm sm:text-base leading-relaxed font-light">
+                Интеллектуальный сапфировый наконечник поддерживает температуру -15°C на протяжении всей вспышки. Абсолютный комфорт даже на чувствительных зонах и видимый результат уже после первой процедуры.
+              </p>
             </div>
+
+            <div class="relative z-10 mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="text-xs text-slate-400">
+                Первый визит: <span class="text-white font-semibold">скидка -30%</span> на любой комплекс
+              </div>
+              <button
+                onclick="openAiWithService('Диодная лазерная эпиляция (охлаждение -15°C)')"
+                class="px-5 py-2.5 rounded-full bg-white/[0.06] hover:bg-pearlPink/25 border border-white/15 hover:border-pearlPink/50 text-xs font-semibold text-white transition-all cursor-pointer"
+              >
+                Узнать подробнее / Записаться →
+              </button>
+            </div>
+          </div>
+
+          <!-- Карточка 2 (5 колонок): Аппаратная косметология и SMAS -->
+          <div class="md:col-span-5 bento-spotlight rounded-[28px] p-7 sm:p-9 flex flex-col justify-between reveal-item" style="transition-delay: 0.1s;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-amethyst/20 border border-amethyst/35 flex items-center justify-center text-amethyst">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                </div>
+                <span class="text-xs text-slate-400">Ultraformer MPT</span>
+              </div>
+
+              <h3 class="font-serif text-2xl font-semibold text-white">
+                Аппаратная косметология и SMAS-лифтинг
+              </h3>
+              <p class="text-slate-300/90 mt-3 text-sm leading-relaxed font-light">
+                Микросфокусированный ультразвук для чёткого овала лица, уплотнения кожи и безоперационного лифтинга без периода реабилитации.
+              </p>
+            </div>
+
+            <div class="relative z-10 mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+              <span class="text-xs text-champagne font-medium">от 18 500 ₽</span>
+              <button
+                onclick="openAiWithService('Аппаратная косметология и SMAS-лифтинг')"
+                class="px-4 py-2 rounded-full bg-white/[0.06] hover:bg-amethyst/25 border border-white/15 hover:border-amethyst/50 text-xs font-semibold text-white transition-all cursor-pointer"
+              >
+                Записаться →
+              </button>
+            </div>
+          </div>
+
+          <!-- Карточка 3 (5 колонок): Инъекционная эстетика -->
+          <div class="md:col-span-5 bento-spotlight rounded-[28px] p-7 sm:p-9 flex flex-col justify-between reveal-item" style="transition-delay: 0.15s;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-champagne/15 border border-champagne/35 flex items-center justify-center text-champagne">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                  </svg>
+                </div>
+                <span class="text-xs text-slate-400">Врачи-дерматологи</span>
+              </div>
+
+              <h3 class="font-serif text-2xl font-semibold text-white">
+                Инъекционная эстетика и биоревитализация
+              </h3>
+              <p class="text-slate-300/90 mt-3 text-sm leading-relaxed font-light">
+                Глубокое увлажнение гиалуроновой кислотой, коллагенотерапия и деликатная гармонизация черт с сохранением естественной мимики.
+              </p>
+            </div>
+
+            <div class="relative z-10 mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+              <span class="text-xs text-champagne font-medium">от 11 900 ₽</span>
+              <button
+                onclick="openAiWithService('Инъекционная эстетика и биоревитализация')"
+                class="px-4 py-2 rounded-full bg-white/[0.06] hover:bg-champagne/25 border border-white/15 hover:border-champagne/50 text-xs font-semibold text-white transition-all cursor-pointer"
+              >
+                Записаться →
+              </button>
+            </div>
+          </div>
+
+          <!-- Карточка 4 (7 колонок): Авторские уходы и сияние кожи -->
+          <div class="md:col-span-7 bento-spotlight rounded-[28px] p-7 sm:p-9 flex flex-col justify-between reveal-item" style="transition-delay: 0.2s;">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pearlPink/20 to-champagne/20 border border-white/15 flex items-center justify-center text-white">
+                  <svg class="w-6 h-6 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg>
+                </div>
+                <span class="px-3.5 py-1 rounded-full bg-pearlPink/15 border border-pearlPink/30 text-pearlPink text-xs font-medium">
+                  Red Carpet Glow
+                </span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">
+                Авторские уходы и сияние кожи (HydraFacial / Пилинги)
+              </h3>
+              <p class="text-slate-300/90 mt-3 text-sm sm:text-base leading-relaxed font-light">
+                Вакуумный гидропилинг с антиоксидантными сыворотками, биорепилинг PRX-T33 и световая LED-терапия. Мгновенный эффект «стеклянной» сияющей кожи перед важным событием.
+              </p>
+            </div>
+
+            <div class="relative z-10 mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="text-xs text-slate-400">
+                Длительность ритуала: <span class="text-white font-semibold">60 минут</span>
+              </div>
+              <button
+                onclick="openAiWithService('Авторские уходы HydraFacial и сияние кожи')"
+                class="px-5 py-2.5 rounded-full bg-white/[0.06] hover:bg-pearlPink/25 border border-white/15 hover:border-pearlPink/50 text-xs font-semibold text-white transition-all cursor-pointer"
+              >
+                Узнать подробнее / Записаться →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР КУРСА И ВЫГОДЫ                         -->
+    <!-- =================================================================== -->
+    <section id="calculator" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal-item">
+          <span class="text-xs font-semibold uppercase tracking-[0.26em] text-pearlPink">Персональный расчёт</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2">
+            Калькулятор курса и выгоды
+          </h2>
+          <p class="text-slate-400 mt-3 text-sm sm:text-base font-light">
+            Выберите формат визита и отметьте интересующие зоны или процедуры — система автоматически рассчитает персональную привилегию и передаст расчёт AI-администратору.
+          </p>
         </div>
 
-        <!-- 3. МАКИЯЖ -->
-        <div class="service-section">
-            <div class="section-header-box">
-                <h2 class="section-title">Макияж</h2>
-                <span class="section-subtitle">Раздел 03</span>
+        <div class="grid lg:grid-cols-12 gap-8 items-start reveal-item">
+          <!-- Левая колонка (7 колонок): Формат визита + Зоны -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Переключатель формата визита -->
+            <div class="glass-surface rounded-[28px] p-6 sm:p-7">
+              <div class="text-xs uppercase tracking-[0.2em] text-slate-400 mb-4">Шаг 1 • Выберите формат визита</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="visit-format-group">
+                <button
+                  type="button"
+                  data-format="first"
+                  data-label="Первый визит (-30%)"
+                  data-discount="0.30"
+                  data-sessions="1"
+                  class="visit-format-btn active p-4 rounded-2xl border border-pearlPink bg-pearlPink/15 text-left transition-all cursor-pointer"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-pearlPink uppercase">Привилегия</span>
+                    <span class="px-2 py-0.5 rounded-full bg-pearlPink text-obsidian text-[10px] font-extrabold">-30%</span>
+                  </div>
+                  <div class="font-semibold text-sm text-white mt-2">Первый визит</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Знакомство с клиникой</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-format="single"
+                  data-label="Разовая процедура"
+                  data-discount="0"
+                  data-sessions="1"
+                  class="visit-format-btn p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition-all cursor-pointer"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-medium text-slate-400 uppercase">Стандарт</span>
+                    <span class="text-[11px] text-slate-400">1 сеанс</span>
+                  </div>
+                  <div class="font-semibold text-sm text-white mt-2">Разовый визит</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Без привязки к курсу</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-format="course5"
+                  data-label="Абонемент 5 сеансов (-20%)"
+                  data-discount="0.20"
+                  data-sessions="5"
+                  class="visit-format-btn p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition-all cursor-pointer"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-champagne uppercase">Курс 5 сеансов</span>
+                    <span class="px-2 py-0.5 rounded-full bg-champagne text-obsidian text-[10px] font-extrabold">-20%</span>
+                  </div>
+                  <div class="font-semibold text-sm text-white mt-2">Абонемент</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Фиксация цены на год</div>
+                </button>
+              </div>
             </div>
-            <div class="photos-row">
-                <div class="photo-card"><img src="https://i.imgur.com/WAfIDEj.jpg" alt="Макияж 1"></div>
-                <div class="photo-card"><img src="https://i.imgur.com/X3fca21.jpg" alt="Макияж 2"></div>
-                <div class="photo-card"><img src="https://i.imgur.com/fS2Cp0u.jpg" alt="Макияж 3"></div>
-                <div class="photo-card"><img src="https://i.imgur.com/KxPcT17.jpg" alt="Макияж 4"></div>
+
+            <!-- Выбор зон и процедур -->
+            <div class="glass-surface rounded-[28px] p-6 sm:p-7">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs uppercase tracking-[0.2em] text-slate-400">Шаг 2 • Отметьте зоны и процедуры</span>
+                <span id="selected-count-label" class="text-xs text-champagne font-medium">Выбрано: 2</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3.5" id="zones-grid">
+                <!-- Зона 1 -->
+                <button
+                  type="button"
+                  data-zone="Глубокое бикини (лазер)"
+                  data-base-price="4900"
+                  data-minutes="25"
+                  class="zone-toggle-btn selected p-4 rounded-2xl border border-champagne/50 bg-champagne/10 text-left transition-all cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <div class="font-semibold text-sm text-white">Глубокое бикини</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Диодный лазер • 25 мин</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-semibold text-sm text-champagne">4 900 ₽</div>
+                    <div class="zone-check-mark text-[11px] text-emerald-400 font-medium mt-0.5">✓ Выбрано</div>
+                  </div>
+                </button>
+
+                <!-- Зона 2 -->
+                <button
+                  type="button"
+                  data-zone="Подмышечные впадины (лазер)"
+                  data-base-price="2400"
+                  data-minutes="15"
+                  class="zone-toggle-btn selected p-4 rounded-2xl border border-champagne/50 bg-champagne/10 text-left transition-all cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <div class="font-semibold text-sm text-white">Подмышки</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Диодный лазер • 15 мин</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-semibold text-sm text-champagne">2 400 ₽</div>
+                    <div class="zone-check-mark text-[11px] text-emerald-400 font-medium mt-0.5">✓ Выбрано</div>
+                  </div>
+                </button>
+
+                <!-- Зона 3 -->
+                <button
+                  type="button"
+                  data-zone="Голени с коленями (лазер)"
+                  data-base-price="5600"
+                  data-minutes="30"
+                  class="zone-toggle-btn p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition-all cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <div class="font-semibold text-sm text-white">Голени с коленями</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Диодный лазер • 30 мин</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-semibold text-sm text-slate-200">5 600 ₽</div>
+                    <div class="zone-check-mark text-[11px] text-slate-500 mt-0.5">+ Добавить</div>
+                  </div>
+                </button>
+
+                <!-- Зона 4 -->
+                <button
+                  type="button"
+                  data-zone="Лицо полностью (лазер)"
+                  data-base-price="3900"
+                  data-minutes="20"
+                  class="zone-toggle-btn p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition-all cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <div class="font-semibold text-sm text-white">Лицо полностью</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Деликатный импульс • 20 мин</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-semibold text-sm text-slate-200">3 900 ₽</div>
+                    <div class="zone-check-mark text-[11px] text-slate-500 mt-0.5">+ Добавить</div>
+                  </div>
+                </button>
+
+                <!-- Зона 5 -->
+                <button
+                  type="button"
+                  data-zone="Биоревитализация Novacutan"
+                  data-base-price="13500"
+                  data-minutes="45"
+                  class="zone-toggle-btn p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition-all cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <div class="font-semibold text-sm text-white">Биоревитализация</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Глубокое сияние • 45 мин</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-semibold text-sm text-slate-200">13 500 ₽</div>
+                    <div class="zone-check-mark text-[11px] text-slate-500 mt-0.5">+ Добавить</div>
+                  </div>
+                </button>
+
+                <!-- Зона 6 -->
+                <button
+                  type="button"
+                  data-zone="HydraFacial + Пилинг PRX-T33"
+                  data-base-price="9800"
+                  data-minutes="60"
+                  class="zone-toggle-btn p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition-all cursor-pointer flex items-start justify-between gap-3"
+                >
+                  <div>
+                    <div class="font-semibold text-sm text-white">Чистка + пилинг PRX</div>
+                    <div class="text-xs text-slate-400 mt-0.5">Комплексный уход • 60 мин</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-semibold text-sm text-slate-200">9 800 ₽</div>
+                    <div class="zone-check-mark text-[11px] text-slate-500 mt-0.5">+ Добавить</div>
+                  </div>
+                </button>
+              </div>
             </div>
-            <div class="prices-grid">
-                <div class="price-item">
-                    <div class="price-info">
-                        <h4>Дневной макияж</h4>
-                        <p>Легкий нюд, ровный тон</p>
-                    </div>
-                    <div class="price-tag">2 200 ₽</div>
+          </div>
+
+          <!-- Правая колонка (5 колонок): Итоговый чек с плавной анимацией цифр -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="glass-surface rounded-[28px] p-6 sm:p-8 border-champagne/25 relative overflow-hidden">
+              <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-pearlPink/15 blur-3xl pointer-events-none"></div>
+
+              <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Ваш персональный план</span>
+                  <h3 id="calc-format-title" class="font-serif text-xl sm:text-2xl font-semibold text-white mt-0.5">
+                    Первый визит (-30%)
+                  </h3>
                 </div>
-                <div class="price-item">
-                    <div class="price-info">
-                        <h4>Вечерний / Свадебный</h4>
-                        <p>Стойкий образ для особого события</p>
-                    </div>
-                    <div class="price-tag">3 200 ₽</div>
+                <div class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+                  Активно
                 </div>
+              </div>
+
+              <!-- Выбранные позиции -->
+              <div class="py-5 border-b border-white/10">
+                <div class="text-xs text-slate-400 mb-3">Выбранные процедуры:</div>
+                <ul id="calc-selected-list" class="space-y-2 text-sm text-slate-200">
+                  <!-- Заполняется JS -->
+                </ul>
+              </div>
+
+              <!-- Детализация выгоды, времени и цены -->
+              <div class="py-6 space-y-3.5">
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="text-slate-400">Длительность одного визита:</span>
+                  <span id="calc-duration" class="font-semibold text-white">40 минут</span>
+                </div>
+
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="text-slate-400">Ваша экономия:</span>
+                  <span id="calc-savings" class="font-semibold text-emerald-400">2 190 ₽</span>
+                </div>
+
+                <div class="pt-3 flex items-end justify-between">
+                  <div>
+                    <span class="text-xs text-slate-400 block">Итоговая стоимость:</span>
+                    <span id="calc-raw-price" class="text-xs text-slate-500 line-through">7 300 ₽</span>
+                  </div>
+                  <div id="calc-final-price" class="font-serif text-4xl sm:text-5xl font-bold text-lumi-gradient">
+                    5 110 ₽
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="sendCalcToAiAdmin()"
+                class="magnetic-btn w-full btn-lumi-primary py-4 px-6 rounded-full font-semibold text-white text-sm flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                <span>Передать расчёт AI-администратору</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+
+              <p class="text-[11px] text-center text-slate-400 mt-3.5">
+                AI-администратор закрепит скидку и предложит свободные окна на удобный день
+              </p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. ИНТЕРАКТИВНАЯ СЕКЦИЯ «ЭФФЕКТ И ТЕХНОЛОГИИ» (4 ЭТАПА ПРОТОКОЛА)   -->
+    <!-- =================================================================== -->
+    <section id="technologies" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal-item">
+          <span class="text-xs font-semibold uppercase tracking-[0.26em] text-champagne">Медицинский протокол</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2">
+            Эффект и технологии LUMI
+          </h2>
+          <p class="text-slate-400 mt-3 text-sm sm:text-base font-light">
+            Переключайте этапы процедуры, чтобы увидеть, как сочетаются медицинская безопасность, сапфировое охлаждение и селективный фототермолиз.
+          </p>
         </div>
 
-    </div>
+        <!-- Вкладки 4 этапов -->
+        <div class="glass-surface rounded-[32px] p-5 sm:p-9 reveal-item">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8" id="tech-tabs">
+            <button
+              type="button"
+              data-step="0"
+              class="tech-tab-btn active p-4 rounded-2xl border border-champagne/50 bg-champagne/10 text-left transition-all cursor-pointer"
+            >
+              <div class="text-[11px] font-bold text-champagne uppercase tracking-wider">Этап 01</div>
+              <div class="font-semibold text-sm sm:text-base text-white mt-1">Диагностика кожи</div>
+            </button>
 
-    <footer>
-        <div class="footer-inner">
-            <h2>Записаться на процедуру</h2>
-            <p>Позвоните мне, чтобы выбрать удобное время:</p>
-            <a href="tel:+79991234567" class="footer-phone-huge">+7 (999) 123-45-67</a>
-            <a href="tel:+79991234567" class="btn-huge">Позвонить мастеру</a>
+            <button
+              type="button"
+              data-step="1"
+              class="tech-tab-btn p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition-all cursor-pointer"
+            >
+              <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Этап 02</div>
+              <div class="font-semibold text-sm sm:text-base text-white mt-1">Крио-защита -15°C</div>
+            </button>
+
+            <button
+              type="button"
+              data-step="2"
+              class="tech-tab-btn p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition-all cursor-pointer"
+            >
+              <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Этап 03</div>
+              <div class="font-semibold text-sm sm:text-base text-white mt-1">Селективный импульс</div>
+            </button>
+
+            <button
+              type="button"
+              data-step="3"
+              class="tech-tab-btn p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 text-left transition-all cursor-pointer"
+            >
+              <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Этап 04</div>
+              <div class="font-semibold text-sm sm:text-base text-white mt-1">Восстановление</div>
+            </button>
+          </div>
+
+          <!-- Контент активного этапа с плавной анимацией -->
+          <div id="tech-stage-content" class="grid lg:grid-cols-12 gap-8 items-center transition-opacity duration-300">
+            <!-- Заполняется динамически через JS -->
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. ГЛАВНАЯ ПРОДАЮЩАЯ СЕКЦИЯ: ВСТРОЕННЫЙ TELEGRAM AI-АДМИНИСТРАТОР  -->
+    <!-- =================================================================== -->
+    <section id="ai-concierge-section" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center reveal-item">
+
+          <!-- Левая колонка (5 колонок): Описание ценности для владельца клиники -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amethyst/15 border border-amethyst/30 text-xs text-purple-200 font-medium">
+              <span>Демо-презентация для владельца бизнеса</span>
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white leading-tight">
+              AI-Администратор <span class="text-lumi-gradient italic">LUMI 24/7</span>
+            </h2>
+
+            <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed font-light">
+              80% заявок в бьюти-сфере приходят вечером и в выходные. Пока обычный администратор спит или занят гостем на ресепшене, AI-консьерж мгновенно консультирует клиента, снимает страхи и формирует готовую запись в CRM.
+            </p>
+
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+                <span>Знает весь прайс, противопоказания и правила подготовки к процедурам</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+                <span>Подхватывает расчёт из калькулятора на сайте без повторных вопросов</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+                <span>Отправляет администратору структурированную карточку лида в Telegram</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Правая колонка (7 колонок): Интерактивный Telegram AI-чат прямо на странице -->
+          <div class="lg:col-span-7">
+            <div class="rounded-[30px] overflow-hidden border border-white/15 bg-[#0b0d14] shadow-[0_30px_90px_rgba(0,0,0,0.85)]">
+              <!-- Шапка чата -->
+              <div class="px-5 py-4 bg-[#141724] border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amethyst via-pearlPink to-champagne flex items-center justify-center font-serif font-bold text-base text-white shadow">
+                    L
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-semibold text-sm text-white">LUMI Clinic AI-Concierge</span>
+                      <span class="px-1.5 py-0.5 rounded bg-champagne/20 text-champagne text-[10px] font-bold">BOT</span>
+                    </div>
+                    <div class="text-xs text-emerald-400 flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span>онлайн • время ответа 1.2 сек</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  onclick="resetChat('inline')"
+                  class="text-xs text-slate-400 hover:text-white underline cursor-pointer"
+                >
+                  Сбросить чат
+                </button>
+              </div>
+
+              <!-- Окно сообщений -->
+              <div id="inline-chat-messages" class="h-[360px] overflow-y-auto p-4 sm:p-5 space-y-3.5 text-sm bg-[#0b0d14]">
+                <!-- Сообщения рендерятся через JS -->
+              </div>
+
+              <!-- Быстрые вопросы (чипсы) -->
+              <div class="px-4 py-3 bg-[#10131f] border-t border-white/5 flex flex-wrap gap-2">
+                <button onclick="triggerQuickQuestion('Больно ли делать лазер?', 'inline')" class="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-pearlPink/20 border border-white/10 text-slate-200 text-xs transition-colors cursor-pointer">
+                  ❄️ Больно ли делать лазер?
+                </button>
+                <button onclick="triggerQuickQuestion('Как подготовиться к визиту?', 'inline')" class="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-pearlPink/20 border border-white/10 text-slate-200 text-xs transition-colors cursor-pointer">
+                  ✨ Как подготовиться к визиту?
+                </button>
+                <button onclick="triggerQuickQuestion('Какие есть противопоказания?', 'inline')" class="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-pearlPink/20 border border-white/10 text-slate-200 text-xs transition-colors cursor-pointer">
+                  🩺 Противопоказания
+                </button>
+                <button onclick="triggerQuickQuestion('Подобрать время на завтра', 'inline')" class="px-3 py-1.5 rounded-full bg-champagne/20 hover:bg-champagne/35 border border-champagne/40 text-champagne text-xs font-medium transition-colors cursor-pointer">
+                  📅 Подобрать время на завтра
+                </button>
+              </div>
+
+              <!-- Форма ввода -->
+              <form id="inline-chat-form" class="p-3.5 bg-[#141724] border-t border-white/10 flex items-center gap-2.5">
+                <input
+                  id="inline-chat-input"
+                  type="text"
+                  placeholder="Задайте вопрос или напишите имя и телефон для записи..."
+                  class="flex-1 bg-[#0b0d14] text-white placeholder-slate-400 text-sm px-4 py-3 rounded-full border border-white/10 focus:outline-none focus:border-pearlPink"
+                />
+                <button
+                  type="submit"
+                  aria-label="Отправить сообщение"
+                  class="w-11 h-11 rounded-full btn-lumi-primary flex items-center justify-center text-white shrink-0 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. ЛАКОНИЧНЫЙ ПРЕМИАЛЬНЫЙ ФУТЕР                                     -->
+    <!-- =================================================================== -->
+    <footer class="py-12 border-t border-white/10 bg-velvet/80 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <span class="font-serif text-xl tracking-[0.2em] text-white">LUMI <span class="text-champagne">CLINIC</span></span>
+          <span class="text-slate-600">|</span>
+          <span class="text-xs text-slate-400">Москва, Патриаршие пруды, Малый Козихинский пер., 7</span>
+        </div>
+
+        <div class="text-xs text-slate-400 text-center md:text-right">
+          Интерактивный демо-прототип связки <span class="text-champagne">«Премиум-сайт + AI-администратор для бьюти-бизнеса»</span>
+        </div>
+      </div>
     </footer>
+  </main>
 
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose">&times;</button>
-        <img id="lightboxImg" src="" alt="Фото">
+  <!-- ===================================================================== -->
+  <!-- ПЛАВАЮЩАЯ КНОПКА ЗАПУСКА МОДАЛЬНОГО AI-АДМИНИСТРАТОРА                 -->
+  <!-- ===================================================================== -->
+  <button
+    onclick="openAiDrawer('floating')"
+    aria-label="Открыть AI-администратора LUMI"
+    class="magnetic-btn fixed bottom-5 right-5 z-40 btn-lumi-primary px-4 sm:px-5 py-3.5 rounded-full text-white flex items-center gap-2.5 shadow-2xl cursor-pointer"
+  >
+    <span class="relative flex h-2.5 w-2.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-300"></span>
+    </span>
+    <span class="text-xs font-semibold hidden sm:inline">AI-Администратор LUMI</span>
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+    </svg>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- МОДАЛЬНАЯ ПАНЕЛЬ TELEGRAM AI-АДМИНИСТРАТОРА (ДЛЯ КНОПОК САЙТА)        -->
+  <!-- ===================================================================== -->
+  <div
+    id="ai-modal-backdrop"
+    class="fixed inset-0 z-50 hidden items-center justify-end bg-black/75 backdrop-blur-md p-0 sm:p-4"
+  >
+    <div class="w-full sm:max-w-md h-full sm:h-[88vh] sm:rounded-[30px] overflow-hidden border border-white/15 bg-[#0b0d14] shadow-2xl flex flex-col">
+      <!-- Шапка модального Telegram-чата -->
+      <div class="px-5 py-4 bg-[#141724] border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amethyst via-pearlPink to-champagne flex items-center justify-center font-serif font-bold text-base text-white">
+            L
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-sm text-white">LUMI Clinic AI-Concierge</span>
+              <span class="px-1.5 py-0.5 rounded bg-champagne/20 text-champagne text-[10px] font-bold">24/7</span>
+            </div>
+            <div class="text-xs text-emerald-400">в сети • персональный консьерж</div>
+          </div>
+        </div>
+
+        <button
+          onclick="closeAiDrawer()"
+          aria-label="Закрыть панель"
+          class="p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Сообщения -->
+      <div id="modal-chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 text-sm bg-[#0b0d14]">
+        <!-- Синхронизируется с историей AI-администратора -->
+      </div>
+
+      <!-- Быстрые кнопки -->
+      <div class="px-4 py-2.5 bg-[#10131f] border-t border-white/5 flex flex-wrap gap-1.5">
+        <button onclick="triggerQuickQuestion('Больно ли делать лазер?', 'modal')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-pearlPink/20 text-slate-200 text-[11px] cursor-pointer">
+          ❄️ Больно ли?
+        </button>
+        <button onclick="triggerQuickQuestion('Как подготовиться к визиту?', 'modal')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-pearlPink/20 text-slate-200 text-[11px] cursor-pointer">
+          ✨ Подготовка
+        </button>
+        <button onclick="triggerQuickQuestion('Подобрать время на завтра', 'modal')" class="px-2.5 py-1 rounded-full bg-champagne/20 text-champagne text-[11px] font-medium cursor-pointer">
+          📅 Записаться на завтра
+        </button>
+      </div>
+
+      <!-- Поле ввода -->
+      <form id="modal-chat-form" class="p-3.5 bg-[#141724] border-t border-white/10 flex items-center gap-2">
+        <input
+          id="modal-chat-input"
+          type="text"
+          placeholder="Напишите сообщение или телефон..."
+          class="flex-1 bg-[#0b0d14] text-white placeholder-slate-400 text-sm px-4 py-3 rounded-full border border-white/10 focus:outline-none focus:border-pearlPink"
+        />
+        <button
+          type="submit"
+          aria-label="Отправить"
+          class="w-11 h-11 rounded-full btn-lumi-primary flex items-center justify-center text-white shrink-0 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+        </button>
+      </form>
     </div>
+  </div>
 
-    <script>
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxClose = document.getElementById('lightboxClose');
-        const images = document.querySelectorAll('.photo-card img');
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: MOTION-ДВИЖОК, КАЛЬКУЛЯТОР, ПРОТОКОЛ И AI-АДМИНИСТРАТОР   -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. ДАННЫЕ ДЛЯ ИНТЕРАКТИВНЫХ МОДУЛЕЙ
+    // -----------------------------------------------------------------------
+    const techStagesData = [
+      {
+        step: 'Этап 01 • Персонализация',
+        title: 'Цифровая диагностика фототипа и структуры кожи',
+        desc: 'Перед началом процедуры врач проводит оптическое сканирование меланина и уровня гидратации кожи. Аппарат автоматически калибрует плотность энергии и длительность импульса под ваш фототип по шкале Фитцпатрика.',
+        metrics: [
+          { label: 'Точность подбора энергии', value: '99.4%' },
+          { label: 'Время диагностики', value: '3 минуты' },
+        ],
+        accent: '#e2c08d',
+      },
+      {
+        step: 'Этап 02 • Комфорт',
+        title: 'Сапфировая крио-защита эпидермиса -15°C',
+        desc: 'Наконечник из натурального монокристалла сапфира мгновенно охлаждает поверхность кожи до -15°C ещё до подачи импульса. Вы ощущаете лишь лёгкую прохладу — без жжения, покраснений и необходимости в анестезии.',
+        metrics: [
+          { label: 'Температура кристалла', value: '-15°C' },
+          { label: 'Уровень дискомфорта', value: '0 / 10' },
+        ],
+        accent: '#f472b6',
+      },
+      {
+        step: 'Этап 03 • Эффективность',
+        title: 'Селективный фототермолиз 808 нм',
+        desc: 'Сфокусированный луч длиной 808 нм прицельно воздействует исключительно на пигмент фолликула, не затрагивая окружающие ткани и сосуды. Вспышки подаются в динамическом режиме In-Motion со скоростью 10 Гц.',
+        metrics: [
+          { label: 'Длина волны лазера', value: '808 нм' },
+          { label: 'Скорость обработки', value: '10 Гц' },
+        ],
+        accent: '#a855f7',
+      },
+      {
+        step: 'Этап 04 • Регенерация',
+        title: 'Био-восстановление и шёлковая вуаль',
+        desc: 'Завершаем ритуал нанесением успокаивающего флюида с пантенолом, церамидами и антиоксидантами. Кожа сразу выглядит ухоженной, увлажнённой и сияющей — можно возвращаться к привычному ритму дня.',
+        metrics: [
+          { label: 'Период реабилитации', value: '0 часов' },
+          { label: 'Увлажнённость кожи', value: '+64%' },
+        ],
+        accent: '#34d399',
+      },
+    ];
 
-        images.forEach(img => {
-            img.addEventListener('click', () => {
-                lightboxImg.src = img.src;
-                lightbox.classList.add('active');
-            });
+    const calcState = {
+      formatKey: 'first',
+      formatLabel: 'Первый визит (-30%)',
+      discount: 0.30,
+      sessions: 1,
+      zones: [
+        { name: 'Глубокое бикини (лазер)', price: 4900, minutes: 25 },
+        { name: 'Подмышечные впадины (лазер)', price: 2400, minutes: 15 },
+      ],
+      finalPrice: 5110,
+      savings: 2190,
+      duration: 40,
+    };
+
+    const aiState = {
+      selectedService: 'Комплекс лазерной эпиляции',
+      selectedSlot: '',
+      awaitingContact: false,
+    };
+
+    function formatRub(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. CANVAS: ШЁЛКОВЫЕ СВЕТОВЫЕ ВОЛНЫ И МИКРОЧАСТИЦЫ СВЕТА (60 FPS)
+    // -----------------------------------------------------------------------
+    function initSilkAuroraCanvas() {
+      const canvas = document.getElementById('silk-aurora-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+      let mouseX = width * 0.5;
+      let mouseY = height * 0.4;
+      let targetMouseX = mouseX;
+      let targetMouseY = mouseY;
+      let scrollOffset = 0;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = e.clientX;
+        targetMouseY = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        scrollOffset = window.scrollY * 0.15;
+      }, { passive: true });
+
+      const particles = Array.from({ length: 38 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.8 + 0.6,
+        speedX: (Math.random() - 0.5) * 0.28,
+        speedY: (Math.random() - 0.5) * 0.28,
+        hue: Math.random() > 0.5 ? 'rgba(226, 192, 141, 0.55)' : 'rgba(244, 114, 182, 0.5)',
+      }));
+
+      let tick = 0;
+
+      function animateCanvas() {
+        tick += 0.012;
+        mouseX += (targetMouseX - mouseX) * 0.05;
+        mouseY += (targetMouseY - mouseY) * 0.05;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Рисуем 3 плавные шёлковые световые ленты
+        const waves = [
+          { color: 'rgba(168, 85, 247, 0.14)', amp: 55, freq: 0.0024, phase: tick, yBase: height * 0.34 },
+          { color: 'rgba(244, 114, 182, 0.12)', amp: 45, freq: 0.0031, phase: tick * 1.25 + 1.5, yBase: height * 0.44 },
+          { color: 'rgba(226, 192, 141, 0.10)', amp: 35, freq: 0.0019, phase: tick * 0.85 + 3.0, yBase: height * 0.54 },
+        ];
+
+        waves.forEach((w) => {
+          ctx.beginPath();
+          const mouseInfluenceY = (mouseY - height / 2) * 0.08;
+          for (let x = 0; x <= width; x += 18) {
+            const distToMouse = Math.abs(x - mouseX);
+            const mouseRipple = Math.max(0, 1 - distToMouse / 360) * 28 * Math.sin(tick * 2);
+            const y =
+              w.yBase -
+              scrollOffset * 0.25 +
+              mouseInfluenceY +
+              Math.sin(x * w.freq + w.phase) * w.amp +
+              mouseRipple;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = w.color;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
         });
 
-        lightboxClose.addEventListener('click', () => {
-            lightbox.classList.remove('active');
-        });
+        // Микрочастицы света
+        for (const p of particles) {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
 
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) lightbox.classList.remove('active');
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.hue;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateCanvas);
+      }
+
+      animateCanvas();
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. MOTION-ЭФФЕКТЫ: КУРСОР, МАГНИТНЫЕ КНОПКИ, SPOTLIGHT И PARALLAX
+    // -----------------------------------------------------------------------
+    function initMotionEngine() {
+      // Кастомный световой follower за курсором
+      const follower = document.getElementById('cursor-follower');
+      let fX = window.innerWidth / 2;
+      let fY = window.innerHeight / 2;
+      let tX = fX;
+      let tY = fY;
+
+      window.addEventListener('mousemove', (e) => {
+        tX = e.clientX;
+        tY = e.clientY;
+      }, { passive: true });
+
+      function updateCursorFollower() {
+        if (follower) {
+          fX += (tX - fX) * 0.12;
+          fY += (tY - fY) * 0.12;
+          follower.style.transform = `translate3d(${fX - 170}px, ${fY - 170}px, 0)`;
+        }
+        requestAnimationFrame(updateCursorFollower);
+      }
+      updateCursorFollower();
+
+      // Магнитный эффект на главных CTA-кнопках
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate3d(${x * 0.16}px, ${y * 0.22}px, 0)`;
         });
-    </script>
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+
+      // Прожектор под курсором на Bento-карточках
+      document.querySelectorAll('.bento-spotlight').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // Прогресс-бар скролла и параллакс декоративных сфер
+      const progressBar = document.getElementById('scroll-progress');
+      const orb1 = document.getElementById('parallax-orb-1');
+      const orb2 = document.getElementById('parallax-orb-2');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        if (progressBar) progressBar.style.width = `${progress}%`;
+
+        if (orb1) orb1.style.transform = `translate3d(0, ${scrollTop * 0.12}px, 0)`;
+        if (orb2) orb2.style.transform = `translate3d(0, ${-scrollTop * 0.09}px, 0)`;
+      }, { passive: true });
+
+      // Scroll-triggered появление блоков (IntersectionObserver)
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
+
+      // Анимация счётчиков статистики
+      document.querySelectorAll('.stat-number').forEach((el) => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const duration = 1800;
+        const start = performance.now();
+
+        function step(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const ease = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          const current = target * ease;
+          if (decimals > 0) {
+            el.textContent = current.toFixed(decimals);
+          } else {
+            el.textContent = Math.floor(current).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+          }
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. КАЛЬКУЛЯТОР КУРСА И ВЫГОДЫ С ПЛАВНОЙ АНИМАЦИЕЙ ЦИФР
+    // -----------------------------------------------------------------------
+    let priceAnimFrame = null;
+    let displayedPrice = 5110;
+
+    function animatePriceValue(targetValue) {
+      const el = document.getElementById('calc-final-price');
+      if (!el) return;
+      if (priceAnimFrame) cancelAnimationFrame(priceAnimFrame);
+
+      const startValue = displayedPrice;
+      const startTime = performance.now();
+      const duration = 380;
+
+      function tickPrice(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        displayedPrice = Math.round(startValue + (targetValue - startValue) * ease);
+        el.textContent = formatRub(displayedPrice);
+        if (p < 1) {
+          priceAnimFrame = requestAnimationFrame(tickPrice);
+        }
+      }
+      priceAnimFrame = requestAnimationFrame(tickPrice);
+    }
+
+    function recalculateCourse() {
+      const selectedBtns = document.querySelectorAll('.zone-toggle-btn.selected');
+      const listEl = document.getElementById('calc-selected-list');
+      const countLabel = document.getElementById('selected-count-label');
+      const formatTitleEl = document.getElementById('calc-format-title');
+      const durationEl = document.getElementById('calc-duration');
+      const savingsEl = document.getElementById('calc-savings');
+      const rawPriceEl = document.getElementById('calc-raw-price');
+
+      calcState.zones = [];
+      let singleSessionRaw = 0;
+      let totalMinutes = 0;
+
+      listEl.innerHTML = '';
+
+      selectedBtns.forEach((btn) => {
+        const name = btn.dataset.zone;
+        const basePrice = parseFloat(btn.dataset.basePrice);
+        const minutes = parseInt(btn.dataset.minutes, 10);
+
+        calcState.zones.push({ name, price: basePrice, minutes });
+        singleSessionRaw += basePrice;
+        totalMinutes += minutes;
+
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2';
+        li.innerHTML = `
+          <span class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            <span>${name}</span>
+          </span>
+          <span class="text-slate-400 shrink-0">${formatRub(basePrice)}</span>
+        `;
+        listEl.appendChild(li);
+      });
+
+      if (calcState.zones.length === 0) {
+        listEl.innerHTML = '<li class="text-slate-500 italic">Выберите хотя бы одну зону или процедуру</li>';
+      }
+
+      const rawTotal = singleSessionRaw * calcState.sessions;
+      const savings = Math.round(rawTotal * calcState.discount);
+      const finalPrice = rawTotal - savings;
+
+      calcState.finalPrice = finalPrice;
+      calcState.savings = savings;
+      calcState.duration = totalMinutes;
+
+      countLabel.textContent = `Выбрано: ${calcState.zones.length}`;
+      formatTitleEl.textContent = calcState.formatLabel;
+      durationEl.textContent = totalMinutes > 0 ? `${totalMinutes} минут` : '—';
+      savingsEl.textContent = savings > 0 ? formatRub(savings) : '0 ₽';
+      rawPriceEl.textContent = rawTotal > 0 ? formatRub(rawTotal) : '0 ₽';
+
+      animatePriceValue(finalPrice);
+    }
+
+    function initCalculator() {
+      // Кнопки формата визита
+      document.querySelectorAll('.visit-format-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.visit-format-btn').forEach((b) => {
+            b.classList.remove('active', 'border-pearlPink', 'bg-pearlPink/15');
+            b.classList.add('border-white/10', 'bg-white/[0.02]');
+          });
+          btn.classList.add('active', 'border-pearlPink', 'bg-pearlPink/15');
+          btn.classList.remove('border-white/10', 'bg-white/[0.02]');
+
+          calcState.formatKey = btn.dataset.format;
+          calcState.formatLabel = btn.dataset.label;
+          calcState.discount = parseFloat(btn.dataset.discount);
+          calcState.sessions = parseInt(btn.dataset.sessions, 10);
+          recalculateCourse();
+        });
+      });
+
+      // Кнопки зон и процедур
+      document.querySelectorAll('.zone-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isSelected = btn.classList.toggle('selected');
+          const mark = btn.querySelector('.zone-check-mark');
+          const priceTag = btn.querySelector('.font-semibold.text-sm:last-of-type');
+
+          if (isSelected) {
+            btn.classList.add('border-champagne/50', 'bg-champagne/10');
+            btn.classList.remove('border-white/10', 'bg-white/[0.02]');
+            if (mark) {
+              mark.textContent = '✓ Выбрано';
+              mark.className = 'zone-check-mark text-[11px] text-emerald-400 font-medium mt-0.5';
+            }
+          } else {
+            btn.classList.remove('border-champagne/50', 'bg-champagne/10');
+            btn.classList.add('border-white/10', 'bg-white/[0.02]');
+            if (mark) {
+              mark.textContent = '+ Добавить';
+              mark.className = 'zone-check-mark text-[11px] text-slate-500 mt-0.5';
+            }
+          }
+          recalculateCourse();
+        });
+      });
+
+      recalculateCourse();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. ИНТЕРАКТИВНЫЕ ВКЛАДКИ «ЭФФЕКТ И ТЕХНОЛОГИИ»
+    // -----------------------------------------------------------------------
+    function renderTechStage(index) {
+      const container = document.getElementById('tech-stage-content');
+      const data = techStagesData[index];
+      if (!container || !data) return;
+
+      container.style.opacity = '0';
+
+      setTimeout(() => {
+        container.innerHTML = `
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-[0.22em]" style="color: ${data.accent}">${data.step}</span>
+            <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-white leading-tight">${data.title}</h3>
+            <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed font-light">${data.desc}</p>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              ${data.metrics
+                .map(
+                  (m) => `
+                <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="font-serif text-2xl sm:text-3xl font-semibold" style="color: ${data.accent}">${m.value}</div>
+                  <div class="text-xs text-slate-400 mt-1">${m.label}</div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <div class="w-full max-w-sm rounded-3xl bg-obsidian/80 border border-white/10 p-6 flex items-center justify-center">
+              <svg viewBox="0 0 260 200" class="w-full h-auto">
+                <defs>
+                  <radialGradient id="stagePulse" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="${data.accent}" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="${data.accent}" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- Слои эпидермиса и дермы (абстрактная медицинская схема) -->
+                <path d="M20 135 Q130 120 240 135" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                <path d="M20 158 Q130 143 240 158" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+                <path d="M20 180 Q130 165 240 180" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+
+                <!-- Сфокусированный световой импульс -->
+                <circle cx="130" cy="115" r="56" fill="url(#stagePulse)" />
+                <polygon points="105,22 155,22 136,125 124,125" fill="${data.accent}" opacity="0.28" />
+                <line x1="130" y1="22" x2="130" y2="128" stroke="${data.accent}" stroke-width="2" stroke-dasharray="4 3" />
+                <circle cx="130" cy="128" r="7" fill="${data.accent}" />
+                <circle cx="130" cy="128" r="16" fill="none" stroke="${data.accent}" stroke-width="1.2" opacity="0.7" />
+              </svg>
+            </div>
+          </div>
+        `;
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function initTechTabs() {
+      const tabs = document.querySelectorAll('.tech-tab-btn');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.classList.remove('active', 'border-champagne/50', 'bg-champagne/10');
+            t.classList.add('border-white/10', 'bg-white/[0.02]');
+            const stepLabel = t.querySelector('div:first-child');
+            if (stepLabel) {
+              stepLabel.classList.remove('text-champagne');
+              stepLabel.classList.add('text-slate-400');
+            }
+          });
+
+          tab.classList.add('active', 'border-champagne/50', 'bg-champagne/10');
+          tab.classList.remove('border-white/10', 'bg-white/[0.02]');
+          const activeLabel = tab.querySelector('div:first-child');
+          if (activeLabel) {
+            activeLabel.classList.add('text-champagne');
+            activeLabel.classList.remove('text-slate-400');
+          }
+
+          renderTechStage(parseInt(tab.dataset.step, 10));
+        });
+      });
+
+      renderTechStage(0);
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. СИМУЛЯТОР TELEGRAM AI-АДМИНИСТРАТОРА LUMI (СИНХРОНИЗИРОВАННЫЙ ЧАТ)
+    // -----------------------------------------------------------------------
+    function getTimeNow() {
+      return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function appendMessageToBothChats(sender, htmlOrText) {
+      const containers = [
+        document.getElementById('inline-chat-messages'),
+        document.getElementById('modal-chat-messages'),
+      ];
+
+      containers.forEach((container) => {
+        if (!container) return;
+        const msgDiv = document.createElement('div');
+
+        if (sender === 'bot') {
+          msgDiv.className = 'flex items-end gap-2.5 max-w-[90%]';
+          msgDiv.innerHTML = `
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amethyst via-pearlPink to-champagne flex items-center justify-center font-serif font-bold text-xs text-white shrink-0">
+              L
+            </div>
+            <div class="px-4 py-3 rounded-2xl rounded-bl-sm bg-[#161926] border border-white/10 text-slate-100 leading-relaxed shadow">
+              <div>${htmlOrText}</div>
+              <div class="text-[10px] text-slate-400 text-right mt-1">${getTimeNow()}</div>
+            </div>
+          `;
+        } else {
+          msgDiv.className = 'flex justify-end';
+          msgDiv.innerHTML = `
+            <div class="max-w-[85%] px-4 py-3 rounded-2xl rounded-br-sm bg-gradient-to-r from-purple-700/80 to-pink-700/80 border border-white/10 text-white leading-relaxed shadow">
+              <div>${escapeHtml(htmlOrText)}</div>
+              <div class="text-[10px] text-pink-200/75 text-right mt-1">${getTimeNow()} ✓✓</div>
+            </div>
+          `;
+        }
+
+        container.appendChild(msgDiv);
+        container.scrollTop = container.scrollHeight;
+      });
+    }
+
+    function replyWithTyping(replyHtml, delay = 520) {
+      const containers = [
+        document.getElementById('inline-chat-messages'),
+        document.getElementById('modal-chat-messages'),
+      ];
+      const typingId = 'ai-typing-' + Date.now();
+
+      containers.forEach((container) => {
+        if (!container) return;
+        const el = document.createElement('div');
+        el.dataset.typingId = typingId;
+        el.className = 'flex items-center gap-2.5';
+        el.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amethyst to-pearlPink flex items-center justify-center font-serif font-bold text-xs text-white">L</div>
+          <div class="px-4 py-3 rounded-2xl bg-[#161926] border border-white/10 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-pearlPink ai-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-pearlPink ai-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-pearlPink ai-dot"></span>
+          </div>
+        `;
+        container.appendChild(el);
+        container.scrollTop = container.scrollHeight;
+      });
+
+      setTimeout(() => {
+        document.querySelectorAll(`[data-typing-id="${typingId}"]`).forEach((el) => el.remove());
+        appendMessageToBothChats('bot', replyHtml);
+      }, delay);
+    }
+
+    function openAiDrawer(source = 'button') {
+      const backdrop = document.getElementById('ai-modal-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeAiDrawer() {
+      const backdrop = document.getElementById('ai-modal-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function resetChat() {
+      const inlineBox = document.getElementById('inline-chat-messages');
+      const modalBox = document.getElementById('modal-chat-messages');
+      if (inlineBox) inlineBox.innerHTML = '';
+      if (modalBox) modalBox.innerHTML = '';
+      aiState.awaitingContact = false;
+      aiState.selectedSlot = '';
+
+      appendMessageToBothChats(
+        'bot',
+        `Добро пожаловать в <b>LUMI CLINIC</b> ✨<br><br>Я персональный AI-администратор клиники. Помогу подобрать курс процедур, отвечу на вопросы о подготовке или противопоказаниях и забронирую удобное время у врача.`
+      );
+    }
+
+    // Открытие чата с выбранным направлением из Bento-карточки
+    function openAiWithService(serviceName) {
+      aiState.selectedService = serviceName;
+      openAiDrawer('service_card');
+      appendMessageToBothChats('user', `Интересует: ${serviceName}`);
+      replyWithTyping(
+        `Прекрасный выбор! Направление <b>«${escapeHtml(serviceName)}»</b> проводят врачи-косметологи высшей категории.<br><br>` +
+          `На первый визит действует привилегия <b>-30%</b>. На какое время вам удобнее записаться — на <b>завтра в 12:00 / 17:30</b> или подобрать другой день?`
+      );
+      aiState.awaitingContact = true;
+    }
+
+    // Бронирование конкретного слота из Hero-карточки
+    function bookSpecificSlot(slotStr) {
+      aiState.selectedSlot = slotStr;
+      openAiDrawer('hero_slot');
+      appendMessageToBothChats('user', `Хочу забронировать окно: ${slotStr}`);
+      replyWithTyping(
+        `Окно <b>${escapeHtml(slotStr)}</b> предварительно зарезервировано за вами на 15 минут! 🕰️<br><br>` +
+          `Напишите, пожалуйста, <b>ваше имя и номер телефона</b>, чтобы подтвердить запись и получить пропуск на парковку клиники.`
+      );
+      aiState.awaitingContact = true;
+    }
+
+    // Передача расчёта из калькулятора в чат AI-администратора
+    function sendCalcToAiAdmin() {
+      openAiDrawer('calculator');
+      const zonesList =
+        calcState.zones.length > 0
+          ? calcState.zones.map((z) => `• ${z.name}`).join('<br>')
+          : '• Первичная консультация врача';
+
+      aiState.selectedService =
+        calcState.zones.length > 0
+          ? calcState.zones.map((z) => z.name).join(', ')
+          : 'Индивидуальный курс';
+
+      appendMessageToBothChats(
+        'user',
+        `Передаю расчёт: ${calcState.formatLabel} на сумму ${formatRub(calcState.finalPrice)}`
+      );
+
+      replyWithTyping(
+        `Я получила ваш расчёт из калькулятора и закрепила привилегию! 💎<br><br>` +
+          `📋 <b>Формат:</b> ${calcState.formatLabel}<br>` +
+          `✨ <b>Процедуры:</b><br>${zonesList}<br>` +
+          `🎁 <b>Ваша выгода:</b> ${formatRub(calcState.savings)}<br>` +
+          `💳 <b>Итого к оплате:</b> <span class="text-champagne font-bold">${formatRub(calcState.finalPrice)}</span><br><br>` +
+          `Чтобы завершить бронирование, напишите <b>удобный день/время, ваше имя и телефон</b> (например: <i>Завтра 18:00, Анна, +7 999 555-44-33</i>).`
+      );
+      aiState.awaitingContact = true;
+    }
+
+    function triggerQuickQuestion(questionText) {
+      appendMessageToBothChats('user', questionText);
+      handleAiConversation(questionText);
+    }
+
+    function handleAiConversation(rawText) {
+      const text = rawText.trim();
+      const lower = text.toLowerCase();
+
+      // Проверка, оставил ли клиент телефон или имя + время для финальной заявки
+      const hasPhone = /(\+7|8|7)?[\s\-]?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}/.test(text);
+      if (hasPhone || (aiState.awaitingContact && text.length >= 6 && !lower.includes('?'))) {
+        aiState.awaitingContact = false;
+        const slotDisplay = aiState.selectedSlot || 'Ближайшее согласованное окно';
+
+        replyWithTyping(
+          `Благодарю! Ваша запись подтверждена. 🥂<br><br>` +
+            `<div class="p-3.5 rounded-2xl bg-black/50 border border-champagne/40 text-xs space-y-1.5">` +
+            `<div class="text-champagne font-bold uppercase tracking-wider">Карточка готовой заявки для администратора:</div>` +
+            `<div>💎 <b>Услуга:</b> ${escapeHtml(aiState.selectedService)}</div>` +
+            `<div>💳 <b>Сумма:</b> ${formatRub(calcState.finalPrice)} (${calcState.formatLabel})</div>` +
+            `<div>📅 <b>Время:</b> ${escapeHtml(slotDisplay)}</div>` +
+            `<div>👤 <b>Контакт клиента:</b> ${escapeHtml(text)}</div>` +
+            `<div>🔗 <b>Источник:</b> Сайт LUMI → Telegram AI</div>` +
+            `</div><br>` +
+            `Напоминание с маршрутом до клиники пришло вам в Telegram. Будем рады видеть вас в <b>LUMI CLINIC</b>!`
+        );
+        return;
+      }
+
+      if (lower.includes('больн')) {
+        replyWithTyping(
+          `❄️ <b>Процедура проходит максимально комфортно и безболезненно.</b><br><br>` +
+            `Сапфировый наконечник нашего диодного лазера охлаждает кожу до <b>-15°C</b>, поэтому вы чувствуете только приятную прохладу и лёгкое тепло. Даже в зоне глубокого бикини анестезия не требуется.`
+        );
+      } else if (lower.includes('подготов')) {
+        replyWithTyping(
+          `✨ <b>Памятка по подготовке к лазерной эпиляции:</b><br><br>` +
+            `1. За <b>12–24 часа</b> до визита гладко побрейте зону станком (не используйте воск, шугаринг или пинцет за 3 недели).<br>` +
+            `2. За <b>3–5 дней</b> воздержитесь от активного загара и солярия.<br>` +
+            `3. В день визита не наносите на кожу масла и плотные кремы.`
+        );
+      } else if (lower.includes('противопоказ')) {
+        replyWithTyping(
+          `🩺 <b>Основные противопоказания:</b><br><br>` +
+            `• Беременность и период лактации;<br>` +
+            `• Свежий интенсивный загар (менее 5 дней);<br>` +
+            `• Острые воспаления или повреждения кожи в зоне обработки;<br>` +
+            `• Приём фотосенсибилизирующих препаратов.<br><br>` +
+            `Перед первым сеансом врач-дерматолог обязательно проводит бесплатный осмотр.`
+        );
+      } else if (lower.includes('завтра') || lower.includes('время') || lower.includes('запис')) {
+        replyWithTyping(
+          `📅 <b>Свободные окна на завтра в LUMI CLINIC:</b><br><br>` +
+            `• <b>11:30</b> — Врач-косметолог Елена Соколова<br>` +
+            `• <b>15:00</b> — Врач-дерматолог Алина Морозова<br>` +
+            `• <b>19:15</b> — Вечерний слот (VIP-кабинет)<br><br>` +
+            `Напишите удобное время, ваше <b>имя и номер телефона</b>, и я мгновенно оформлю бронь!`
+        );
+        aiState.awaitingContact = true;
+      } else {
+        replyWithTyping(
+          `Я с радостью помогу вам с записью или консультацией! ✨<br><br>` +
+            `Напишите <b>ваше имя, номер телефона и удобное время</b> — я закреплю за вами скидку <b>-30% на первый визит</b> и передам заявку старшему администратору клиники.`
+        );
+        aiState.awaitingContact = true;
+      }
+    }
+
+    function initChats() {
+      const inlineForm = document.getElementById('inline-chat-form');
+      const inlineInput = document.getElementById('inline-chat-input');
+      const modalForm = document.getElementById('modal-chat-form');
+      const modalInput = document.getElementById('modal-chat-input');
+      const backdrop = document.getElementById('ai-modal-backdrop');
+
+      if (inlineForm && inlineInput) {
+        inlineForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = inlineInput.value.trim();
+          if (!val) return;
+          inlineInput.value = '';
+          appendMessageToBothChats('user', val);
+          handleAiConversation(val);
+        });
+      }
+
+      if (modalForm && modalInput) {
+        modalForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = modalInput.value.trim();
+          if (!val) return;
+          modalInput.value = '';
+          appendMessageToBothChats('user', val);
+          handleAiConversation(val);
+        });
+      }
+
+      if (backdrop) {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeAiDrawer();
+        });
+      }
+
+      resetChat();
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. МОБИЛЬНОЕ МЕНЮ И ИНИЦИАЛИЗАЦИЯ ПОСЛЕ ЗАГРУЗКИ
+    // -----------------------------------------------------------------------
+    function initMobileNav() {
+      const toggle = document.getElementById('mobile-nav-toggle');
+      const panel = document.getElementById('mobile-nav-panel');
+      if (!toggle || !panel) return;
+
+      toggle.addEventListener('click', () => {
+        panel.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          panel.classList.add('hidden');
+        });
+      });
+    }
+
+    window.onload = function () {
+      // Плавное скрытие прелоадера и запуск вступительной Hero-анимации
+      const preloader = document.getElementById('lumi-preloader');
+      setTimeout(() => {
+        if (preloader) preloader.classList.add('is-done');
+        document.body.classList.add('is-loaded');
+      }, 950);
+
+      initSilkAuroraCanvas();
+      initMotionEngine();
+      initCalculator();
+      initTechTabs();
+      initChats();
+      initMobileNav();
+    };
+  </script>
 </body>
 </html>
+```
